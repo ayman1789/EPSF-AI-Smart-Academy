@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Man Heroes - EPF BeniSuef & AI Smart Academy</title>
+    
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Custom Theme Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        ai: {
+                            black: '#0a0a0a',
+                            darkbg: '#12081c',
+                            purple: '#6b21a8',
+                            purpleDark: '#3b0764',
+                            purpleLight: '#a855f7',
+                            gold: '#FFD700',
+                            neon: '#39FF14'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            background-image: radial-gradient(circle at 50% 0%, #3b0764 0%, transparent 50%);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Custom Gradients and Glows */
+        .text-glow-neon {
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.7), 0 0 20px rgba(57, 255, 20, 0.5);
+        }
+        .text-glow-gold {
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.7), 0 0 20px rgba(255, 215, 0, 0.5);
+        }
+        .box-glow-purple {
+            box-shadow: 0 0 25px rgba(107, 33, 168, 0.4);
+        }
+        
+        /* Interactive Card Animations */
+        .ai-card {
+            background: linear-gradient(145deg, #1a0b2e 0%, #0d0517 100%);
+            border: 1px solid #4c1d95;
+            transition: all 0.3s ease;
+        }
+        .ai-card:hover {
+            transform: translateY(-8px);
+            border-color: #39FF14;
+            box-shadow: 0 10px 30px rgba(57, 255, 20, 0.2);
+        }
+        .ai-card:hover .icon-container {
+            color: #39FF14;
+            transform: scale(1.1);
+        }
+        .ai-card:hover h3 {
+            color: #FFD700;
+        }
+        
+        .icon-container {
+            transition: all 0.3s ease;
+            color: #FFD700;
+        }
+
+        /* Title Animation */
+        .hero-title {
+            background: linear-gradient(to right, #FFD700, #a855f7, #39FF14);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: gradientMove 5s linear infinite;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* Section dividers */
+        .section-header {
+            position: relative;
+            display: inline-block;
+        }
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #FFD700, transparent);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="w-full bg-ai-black border-b border-ai-purple shadow-[0_5px_25px_rgba(107,33,168,0.5)] py-6 px-4 md:px-12 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <!-- EPSF Logo -->
+            <div class="w-24 md:w-32 rounded-xl overflow-hidden shadow-[0_0_15px_rgba(255,215,0,0.5)] border-2 border-ai-gold">
+                <img src="https://i.postimg.cc/CK8nbwTf/photo-2026-04-17-19-44-31.jpg" alt="EPSF Logo" class="w-full h-auto object-cover">
+            </div>
+
+            <!-- Main Title -->
+            <div class="text-center">
+                <h1 class="text-4xl md:text-6xl font-black hero-title drop-shadow-[0_0_15px_rgba(168,85,247,0.4)] tracking-wide">
+                    AI Smart Man Heroes
+                </h1>
+                <p class="text-ai-gold mt-2 font-bold text-lg md:text-xl">Empowering Pharmacists with AI</p>
+            </div>
+
+            <!-- AI Smart Academy Logo -->
+            <div class="w-24 md:w-32 rounded-xl overflow-hidden shadow-[0_0_15px_rgba(57,255,20,0.5)] border-2 border-ai-neon">
+                <img src="https://i.postimg.cc/QCVLDwgb/Chat-GPT-Image-Jun-13-2025-09-31-25-AM.png" alt="AI Smart Academy Logo" class="w-full h-auto object-cover">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 py-12 w-full space-y-16">
+
+        <!-- Intro Text -->
+        <div class="text-center max-w-3xl mx-auto">
+            <h2 class="text-2xl md:text-3xl font-bold text-white leading-relaxed">
+                مرحباً بكم أبطال محاضرة <span class="text-ai-neon font-black">EPF-BeniSuef</span> بالتعاون مع <span class="text-ai-gold font-black">Ai Smart Academy</span>
+            </h2>
+            <p class="text-gray-400 mt-4 text-lg">نقدم لكم مجموعة حصرية من المساعدين الشخصيين المخصصين لمساعدة الصيدلي لتقديم أفضل رعاية صحية.</p>
+        </div>
+
+        <!-- Section 1 -->
+        <section class="bg-ai-darkbg border border-ai-purple rounded-3xl p-8 text-center box-glow-purple">
+            <h2 class="text-3xl font-black text-ai-gold mb-4 section-header">القسم الأول: Prompt Engineering</h2>
+            <p class="text-lg md:text-xl mt-6 text-white leading-loose">
+                هذا القسم يحتوي على مجموعة من المساعدين المتخصصين في تحسين الأوامر للذكاء الاصطناعي مقدمة من 
+                <span class="text-ai-neon font-bold">Ai Smart Academy</span> 
+                والتي يتم شرحها بالتفصيل في محاضرة منفصلة.
+            </p>
+        </section>
+
+        <!-- Section 2: Scientific Help -->
+        <section>
+            <div class="text-center mb-10">
+                <h2 class="text-4xl font-black text-ai-gold section-header">القسم الثاني: Scientific Help</h2>
+                <p class="text-gray-400 mt-6 text-lg">اختر المساعد الطبي المناسب لحالتك (اضغط على البطاقة للبدء)</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <a href="https://chatgpt.com/g/g-67ecab18c8cc8191b0d1c88073c6a2d3-diagnosis-help" target="_blank" class="ai-card rounded-2xl p-6 flex flex-col items-center justify-center gap-4 text-center group cursor-pointer">
+                    <i class="fa-solid fa-stethoscope text-5xl icon-container"></i>
+                    <h3 class="text-xl font-bold text-white transition-colors">Diagnosis Help</h3>
+                </a>
+
+                <!-- Card 2 -->
+                <a href="https://chatgpt.com/g/g-67ee6288733c8191a29b5582f70a1d0b-qrh-lthlyl-wtqryr-lsh" target="_blank" class="ai-card rounded-2xl p-6 flex flex-col items-center justify-center gap-4 text-center group cursor-pointer">
+                    <i class="fa-solid fa-file-waveform text-5xl icon-container"></i>
+                    <h3 class="text-xl font-bold text-white transition-colors">قراءة التحاليل وتقارير الأشعة</h3>
+                </a>
+
+                <!-- Card 3 -->
+                <a href="https://chatgpt.com/g/g-67ee646982008191b18309c16952b210-side-effects-of-drugs" target="_blank" class="ai-card rounded-2xl p-6 flex flex-col items-center justify-center gap-4 text-center group cursor-pointer">
+                    <i class="fa-solid fa-circle-exclamation text-5xl icon-container"></i>
+                    <h3 class="text-xl font-bold text-white transition-colors">Side Effects Of Drugs</h3>
+                </a>
+
+                <!-- Card 4 -->
+                <a href="https://chatgpt.com/g/g-67ec9c62e12881918f523e726691ce68-dr-baby" target="_blank" class="ai-card rounded-2xl p-6 flex flex-col items-center justify-center gap-4 text-center group cursor-pointer">
+                    <i class="fa-solid fa-baby text-5xl icon-container"></i>
+                    <h3 class="text-xl font-bold text-white transition-colors">طبيب الأطفال تطعيمات وتعذية</h3>
+                </a>
+
+                <!-- Card 5 -->
+                <a href="https://chatgpt.com/g/g-67ec96d7f6648191bfd06fa3b12baddd-pharmaceutical-compounding-expert" target="_blank" class="ai-card rounded-2xl p-6 flex flex-col items-center justify-center gap-4 text-center group cursor-pointer">
+                    <i class="fa-solid fa-mortar-pestle text-5xl icon-container"></i>
+                    <h3 class="text-xl font-bold text-white transition-colors">Pharmaceutical Compounding</h3>
+                </a>
+
+                <!-- Card 6 -->
+                <a href="https://chatgpt.com/g/g-67ec91e64fe88191b30e9d27a32c8093-pregnancy-coach" target="_blank" class="ai-card rounded-2xl p-6 flex flex-col items-center justify-center gap-4 text-center group cursor-pointer">
+                    <i class="fa-solid fa-person-pregnant text-5xl icon-container"></i>
+                    <h3 class="text-xl font-bold text-white transition-colors">Pregnancy Coach</h3>
+                </a>
+
+                <!-- Card 7 -->
+                <a href="https://chatgpt.com/g/g-67ec0521714c81918932325c2c62969d-l-lj-lmnzl-wl-shb" target="_blank" class="ai-card rounded-2xl p-6 flex flex-col items-center justify-center gap-4 text-center group cursor-pointer">
+                    <i class="fa-brands fa-envira text-5xl icon-container"></i>
+                    <h3 class="text-xl font-bold text-white transition-colors">العلاج المنزلى والأعشاب</h3>
+                </a>
+
+                <!-- Card 8 -->
+                <a href="https://chatgpt.com/g/g-67e7e3ba4e748191867dccaeb685f5eb-khbyr-ltgdhy" target="_blank" class="ai-card rounded-2xl p-6 flex flex-col items-center justify-center gap-4 text-center group cursor-pointer">
+                    <i class="fa-solid fa-weight-scale text-5xl icon-container"></i>
+                    <h3 class="text-xl font-bold text-white transition-colors">خبير الخطط الغذائية والوزن المثالى</h3>
+                </a>
+
+                <!-- Card 9 -->
+                <a href="https://chatgpt.com/g/g-67e75581283c819197571c3823701b6d-dose-calculation" target="_blank" class="ai-card rounded-2xl p-6 flex flex-col items-center justify-center gap-4 text-center group cursor-pointer">
+                    <i class="fa-solid fa-calculator text-5xl icon-container"></i>
+                    <h3 class="text-xl font-bold text-white transition-colors">Dose Calculation</h3>
+                </a>
+
+                <!-- Card 10 -->
+                <a href="https://chatgpt.com/g/g-67e53ab1820881919d6c53f0ec4068df-over-dose-and-poison-doctor" target="_blank" class="ai-card rounded-2xl p-6 flex flex-col items-center justify-center gap-4 text-center group cursor-pointer">
+                    <i class="fa-solid fa-skull-crossbones text-5xl icon-container"></i>
+                    <h3 class="text-xl font-bold text-white transition-colors">Over Dose & Poison Doctor</h3>
+                </a>
+
+                <!-- Card 11 -->
+                <a href="https://chatgpt.com/g/g-67e413da38d0819184bf249600495d1f-patient-counselling" target="_blank" class="ai-card rounded-2xl p-6 flex flex-col items-center justify-center gap-4 text-center group cursor-pointer">
+                    <i class="fa-solid fa-user-doctor text-5xl icon-container"></i>
+                    <h3 class="text-xl font-bold text-white transition-colors">Patient Counselling Doctor</h3>
+                </a>
+
+                <!-- Card 12 -->
+                <a href="https://chatgpt.com/g/g-x3fRgyRkV-drug-interaction-explorer" target="_blank" class="ai-card rounded-2xl p-6 flex flex-col items-center justify-center gap-4 text-center group cursor-pointer">
+                    <i class="fa-solid fa-capsules text-5xl icon-container"></i>
+                    <h3 class="text-xl font-bold text-white transition-colors">Drug-Drug Interaction Doctor</h3>
+                </a>
+
+                <!-- Card 13 -->
+                <a href="https://chatgpt.com/g/g-67fb03c1a9b88191b36b3baaf4a71e1d-dktwr-kbd-wkl-liverkidney-pro" target="_blank" class="ai-card rounded-2xl p-6 flex flex-col items-center justify-center gap-4 text-center group cursor-pointer">
+                    <i class="fa-solid fa-vial text-5xl icon-container"></i>
+                    <h3 class="text-xl font-bold text-white transition-colors">دكتور كبد وكلى</h3>
+                </a>
+
+                <!-- Card 14 -->
+                <a href="https://chatgpt.com/g/g-67fb00e14e188191bbd3f6e3dd70da78-khbyr-lqlb-wldw-cardiopharma-pro" target="_blank" class="ai-card rounded-2xl p-6 flex flex-col items-center justify-center gap-4 text-center group cursor-pointer">
+                    <i class="fa-solid fa-heart-pulse text-5xl icon-container"></i>
+                    <h3 class="text-xl font-bold text-white transition-colors">خبير القلب والدواء</h3>
+                </a>
+
+                <!-- Card 15 -->
+                <a href="https://chatgpt.com/g/g-67fb60e850948191aaf91c16e0f649a5-d-bshr-wsh-r-stshry-ljldy-wltjmyl" target="_blank" class="ai-card rounded-2xl p-6 flex flex-col items-center justify-center gap-4 text-center group cursor-pointer sm:col-span-2 md:col-span-3 lg:col-span-4 lg:w-1/3 lg:mx-auto">
+                    <i class="fa-solid fa-spa text-5xl icon-container"></i>
+                    <h3 class="text-xl font-bold text-white transition-colors">Skin and Hair Doctor</h3>
+                </a>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Section 3 -->
+            <section class="bg-ai-darkbg border border-ai-purple rounded-3xl p-8 text-center ai-card cursor-default">
+                <h2 class="text-2xl font-black text-ai-gold mb-4">القسم الثالث: التسويق وكتابة المحتوى</h2>
+                <div class="text-4xl text-ai-purpleLight mb-4"><i class="fa-solid fa-bullhorn"></i></div>
+                <p class="text-lg mt-4 text-white">
+                    يحتوى على مجموعة من المساعدين المتخصصين فى التسويق وكتابة المحتوى بشكل احترافي ليوصل لعميلك بسهولة مقدمة من <span class="text-ai-neon font-bold">Ai Smart Academy</span> يتم شرحها فى محاضرة منفصلة.
+                </p>
+            </section>
+
+            <!-- Section 4 -->
+            <section class="bg-ai-darkbg border border-ai-purple rounded-3xl p-8 text-center ai-card cursor-default">
+                <h2 class="text-2xl font-black text-ai-gold mb-4">القسم الرابع: المبيعات</h2>
+                <div class="text-4xl text-ai-purpleLight mb-4"><i class="fa-solid fa-chart-line"></i></div>
+                <p class="text-lg mt-4 text-white">
+                    القسم يحتوى على مساعد شخصي متخصص فى زيادة مهارات بيع الصيدلى مقدمة من <span class="text-ai-neon font-bold">Ai Smart Academy</span> يتم شرحها فى محاضرة منفصلة.
+                </p>
+            </section>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Section 5 -->
+            <section class="bg-ai-darkbg border border-ai-purple rounded-3xl p-8 text-center ai-card cursor-default">
+                <h2 class="text-2xl font-black text-ai-gold mb-4">القسم الخامس: انشاء الصور</h2>
+                <div class="text-4xl text-ai-purpleLight mb-4"><i class="fa-solid fa-image"></i></div>
+                <p class="text-lg mt-4 text-white">
+                    يحتوى على مواقع انشاء الصور بالذكاء الاصطناعي مقدمة من <span class="text-ai-neon font-bold">Ai Smart Academy</span> يتم شرحها فى محاضرة منفصلة مثل:<br>
+                    <span class="text-ai-gold font-bold block mt-2">Nano Bana Pro - Chat GPT - Seedream</span>
+                </p>
+            </section>
+
+            <!-- Section 6 -->
+            <section class="bg-ai-darkbg border border-ai-purple rounded-3xl p-8 text-center ai-card cursor-default">
+                <h2 class="text-2xl font-black text-ai-gold mb-4">القسم السادس: مواقع تثبيت الشخصيه</h2>
+                <div class="text-4xl text-ai-purpleLight mb-4"><i class="fa-solid fa-user-astronaut"></i></div>
+                <p class="text-lg mt-4 text-white">
+                    أفضل أداه لتثبيت الشخصيات هي<br>
+                    <span class="text-ai-neon text-2xl font-black block mt-2 text-glow-neon">Nano Bana Pro</span>
+                </p>
+            </section>
+        </div>
+
+        <!-- Section 7: Vibe Coding -->
+        <section class="bg-ai-darkbg border border-ai-purple rounded-3xl p-8 text-center box-glow-purple">
+            <h2 class="text-3xl font-black text-ai-gold mb-8 section-header">القسم السابع: مواقع الـ Vibe Coding (البرمجة بدون أكواد)</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+                <a href="https://chatgpt.com/" target="_blank" class="ai-card p-4 rounded-xl flex items-center justify-center gap-3 group">
+                    <i class="fa-solid fa-robot text-2xl text-ai-gold group-hover:text-ai-neon"></i>
+                    <span class="font-bold text-xl">Chat GPT</span>
+                </a>
+                <a href="https://gemini.google.com/app" target="_blank" class="ai-card p-4 rounded-xl flex items-center justify-center gap-3 group">
+                    <i class="fa-solid fa-sparkles text-2xl text-ai-gold group-hover:text-ai-neon"></i>
+                    <span class="font-bold text-xl">Gemini</span>
+                </a>
+                <a href="https://claude.ai/new" target="_blank" class="ai-card p-4 rounded-xl flex items-center justify-center gap-3 group">
+                    <i class="fa-solid fa-brain text-2xl text-ai-gold group-hover:text-ai-neon"></i>
+                    <span class="font-bold text-xl">Claude</span>
+                </a>
+                <a href="https://lovable.dev/" target="_blank" class="ai-card p-4 rounded-xl flex items-center justify-center gap-3 group">
+                    <i class="fa-solid fa-heart text-2xl text-ai-gold group-hover:text-ai-neon"></i>
+                    <span class="font-bold text-xl">Lovable</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Section 8 & 9 Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Section 8 -->
+            <section class="bg-ai-darkbg border border-ai-purple rounded-3xl p-8">
+                <h2 class="text-2xl font-black text-ai-gold mb-6 text-center">القسم الثامن: مواقع AI Agent</h2>
+                <p class="text-center text-gray-400 mb-6">(وكلاء الذكاء الاصطناعي اللي ينفذوا المهمة بدالك)</p>
+                <div class="flex flex-col gap-4">
+                    <a href="https://manus.im/invitation/EXCDJGKSDRREOOV" target="_blank" class="ai-card p-4 rounded-xl flex items-center gap-4 group">
+                        <div class="bg-ai-purple w-12 h-12 rounded-full flex items-center justify-center group-hover:bg-ai-neon transition-colors">
+                            <i class="fa-solid fa-bolt text-white"></i>
+                        </div>
+                        <span class="font-bold text-xl flex-grow">Manus</span>
+                        <i class="fa-solid fa-arrow-left text-ai-gold group-hover:text-ai-neon"></i>
+                    </a>
+                    <a href="https://www.genspark.ai/" target="_blank" class="ai-card p-4 rounded-xl flex items-center gap-4 group">
+                        <div class="bg-ai-purple w-12 h-12 rounded-full flex items-center justify-center group-hover:bg-ai-neon transition-colors">
+                            <i class="fa-solid fa-fire text-white"></i>
+                        </div>
+                        <span class="font-bold text-xl flex-grow">Genspark</span>
+                        <i class="fa-solid fa-arrow-left text-ai-gold group-hover:text-ai-neon"></i>
+                    </a>
+                </div>
+            </section>
+
+            <!-- Section 9 -->
+            <section class="bg-ai-darkbg border border-ai-purple rounded-3xl p-8">
+                <h2 class="text-2xl font-black text-ai-gold mb-6 text-center">القسم التاسع: إنشاء الـ Presentation</h2>
+                <div class="flex flex-col gap-4">
+                    <a href="https://gamma.app/signup?r=ves73jnka46coz3" target="_blank" class="ai-card p-4 rounded-xl flex items-center gap-4 group">
+                        <div class="bg-ai-purple w-12 h-12 rounded-full flex items-center justify-center group-hover:bg-ai-neon transition-colors">
+                            <i class="fa-solid fa-layer-group text-white"></i>
+                        </div>
+                        <span class="font-bold text-xl flex-grow">Gamma</span>
+                        <i class="fa-solid fa-arrow-left text-ai-gold group-hover:text-ai-neon"></i>
+                    </a>
+                    <div class="ai-card p-6 rounded-xl flex items-start gap-4 cursor-default mt-2">
+                        <i class="fa-solid fa-lightbulb text-3xl text-ai-gold mt-1"></i>
+                        <p class="text-lg">يمكنك أيضاً استعمال الـ <span class="text-ai-neon font-bold">AI Agent</span> اللى ذكرناهم فوق فى إنشاء Slides احترافية.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Call to Action Section -->
+    <div class="w-full bg-gradient-to-r from-[#1a0b2e] via-[#3b0764] to-[#1a0b2e] border-y border-ai-neon py-12 mt-8 text-center px-4 shadow-[0_0_30px_rgba(57,255,20,0.2)]">
+        <h2 class="text-2xl md:text-4xl font-bold text-white mb-6">
+            لو حابب تحترف الذكاء الاصطناعى وتتعلم أكتر انضم لعائلة
+        </h2>
+        <a href="https://wa.me/201044144295" target="_blank" class="inline-block bg-ai-black border-2 border-ai-neon text-ai-neon text-2xl md:text-4xl font-black py-4 px-8 rounded-full hover:bg-ai-neon hover:text-black transition-all duration-300 transform hover:scale-110 shadow-[0_0_20px_rgba(57,255,20,0.5)]">
+            AI Smart Man <i class="fa-brands fa-whatsapp ml-2"></i>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-ai-black text-center py-8 border-t border-ai-purple mt-auto">
+        <p class="text-gray-400 text-lg mb-2">جميع الحقوق محفوظة لدى DR/Ayman El-Kady©</p>
+        <p class="text-ai-gold font-bold text-xl text-glow-gold">AI Smart Academy 2025</p>
+    </footer>
+
+</body>
+</html>
